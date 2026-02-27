@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDK</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#0e1116;
+    --surface:#161b22;
+    --text:#f5f7fa;
+    --muted:#9da5b4;
+    --accent:#1f3a8a;
+    --border:rgba(255,255,255,0.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:radial-gradient(circle at top left,#111827,#0e1116 60%);
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    position:relative;
+}
+
+.hero{
+    text-align:center;
+    transition:all .6s ease;
+}
+
+.label{
+    font-size:.75rem;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:1.5rem;
+}
+
+h1{
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(2.2rem,5vw,3.2rem);
+    font-weight:400;
+    margin-bottom:2rem;
+}
+
+.subtitle{
+    color:var(--muted);
+    font-size:1rem;
+    margin-bottom:3rem;
+}
+
+button{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:1rem 2.5rem;
+    font-size:.85rem;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:all .3s ease;
+}
+
+button:hover{
+    background:var(--text);
+    color:var(--bg);
+}
+
+
+.letter{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:2rem;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(20px);
+    transition:all .6s ease;
+}
+
+.letter.active{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+.letter-card{
+    background:linear-gradient(145deg,#1c222b,#141922);
+    width:100%;
+    max-width:750px;
+    padding:4rem 3.5rem;
+    border-radius:14px;
+    position:relative;
+    border:1px solid rgba(255,255,255,0.06);
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.6),
+        0 0 0 1px rgba(255,255,255,0.03) inset;
+}
+
+.letter-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background:linear-gradient(90deg,var(--accent),transparent);
+    border-top-left-radius:14px;
+    border-top-right-radius:14px;
+}
+
+.letter-card::after{
+    content:"";
+    position:absolute;
+    top:40px;
+    left:-12px;
+    width:4px;
+    height:70px;
+    background:var(--accent);
+    opacity:.6;
+    border-radius:4px;
+}
+
+.letter h2{
+    font-family:'DM Serif Display',serif;
+    font-size:1.8rem;
+    font-weight:400;
+    margin-bottom:2rem;
+}
+
+.letter p{
+    line-height:1.9;
+    color:var(--muted);
+    margin-bottom:1.6rem;
+    font-size:1.05rem;
+}
+
+.signature{
+    margin-top:3rem;
+    font-family:'DM Serif Display',serif;
+    font-size:1.2rem;
+    color:var(--text);
+}
+
+.signature span{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-size:.85rem;
+    color:var(--muted);
+    margin-top:.5rem;
+}
+
+.back{
+    position:absolute;
+    top:20px;
+    right:25px;
+    font-size:.75rem;
+    letter-spacing:2px;
+    cursor:pointer;
+    color:var(--muted);
+}
+
+.hero.hide{
+    opacity:0;
+    pointer-events:none;
+}
+
+@media(max-width:700px){
+    .letter-card{
+        padding:2.5rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <section class="hero" id="hero">
+        <div class="label">AGRADECIMIENTO</div>
+        <h1>Excelencia en la enseñanza</h1>
+        <div class="subtitle">
+            Reconocimiento a la dedicación, el compromiso y el impacto generado.
+        </div>
+        <button onclick="openLetter()">LEER CARTA</button>
+    </section>
+
+    <section class="letter" id="letter">
+        <div class="letter-card">
+
+            <div class="back" onclick="closeLetter()">CERRAR</div>
+
+            <h2> Profe Cynthia,</h2>
+
+            <p>
+                Quiero tomarme un momento para agradecerle sinceramente por todo lo que nos ha enseñado.
+                 No solo por los conocimientos de la materia, sino por la paciencia con la que explica cada tema.
+            </p>
+
+            <p>
+
+               Gracias por motivarnos a esforzarnos más, por aclarar nuestras dudas sin hacernos sentir menos
+                y por crear un ambiente donde sí dan ganas de aprender.
+            </p>
+
+            <p>
+                A veces uno no lo dice en el momento, 
+                pero tener una buena profesora hace una gran diferencia,
+                 y usted ha sido una de esas personas que realmente impactan de forma positiva.
+            </p>
+
+            <p>
+                Gracias por ayudarnos tanto.
+            </p>
+
+            <div class="signature">
+                Con cariño,
+                <span>— Luis.M.</span>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<script>
+function openLetter(){
+    document.getElementById("hero").classList.add("hide");
+    setTimeout(()=>{
+        document.getElementById("letter").classList.add("active");
+    },300);
+}
+
+function closeLetter(){
+    document.getElementById("letter").classList.remove("active");
+    setTimeout(()=>{
+        document.getElementById("hero").classList.remove("hide");
+    },300);
+}
+</script>
+
+</body>
+</html>
